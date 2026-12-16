@@ -295,6 +295,83 @@
   .now-line::before { content: ''; position: absolute; left: -4px; top: -4px; width: 10px; height: 10px; background: #c04040; border-radius: 50%; }
 
   .heavy-load-warning { background: #fdf0e0; border-left: 3px solid #c08040; padding: 8px 12px; margin: 8px 12px; font-size: 11px; color: #6b4520; border-radius: 6px; }
+
+  /* ===== Matrix, steps, completion log, Reflect weeks (v36) ===== */
+  .view-toggle { display: flex; margin: 0 12px 6px; background: #ece8de; border-radius: 10px; padding: 3px; }
+  .view-toggle button { flex: 1; border: none; background: transparent; padding: 8px; border-radius: 8px; font-size: 13px; color: #6b5b3f; cursor: pointer; min-height: 36px; font-weight: 500; font-family: inherit; }
+  .view-toggle button.active { background: #faf8f3; box-shadow: 0 1px 3px rgba(0,0,0,0.12); color: #2a2a2a; }
+  .matrix-view { padding: 6px 12px 90px; }
+  .mx-h { font-size: 11px; font-weight: 600; color: #6b5b3f; text-transform: uppercase; letter-spacing: 0.5px; margin: 2px 0 4px; }
+  .mx-h .cnt { background: #6b5b3f; color: #faf8f3; border-radius: 8px; padding: 1px 6px; margin-left: 4px; font-size: 10px; }
+  .mx-hint { font-size: 12px; color: #777; margin: 0 0 8px; line-height: 1.4; }
+  .mx-unsorted { background: #fdf6e9; border: 1px solid #e8d8a8; border-radius: 12px; padding: 10px; margin-bottom: 12px; }
+  .mx-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 10px; color: #999; text-transform: uppercase; letter-spacing: 0.5px; text-align: center; margin-bottom: 4px; }
+  .mx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .mx-tile { text-align: left; border-radius: 12px; padding: 10px 12px; border: 2px solid transparent; cursor: pointer; min-height: 84px; font-family: inherit; color: #2a2a2a; transition: transform .1s; }
+  .mx-tile .mx-count { font-size: 24px; font-weight: 600; line-height: 1; }
+  .mx-tile .mx-label { font-size: 13px; font-weight: 600; margin-top: 6px; }
+  .mx-tile .mx-sub { font-size: 10px; color: #666; margin-top: 2px; }
+  .mx-tile.open { border-color: #4a3f25; }
+  .mx-tile.drop-over { transform: scale(1.04); border-color: #6b5b3f; border-style: dashed; }
+  .mx-panel { border-radius: 12px; padding: 10px; }
+  .mx-panel-h { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+  .mx-action { background: #6b5b3f; color: #faf8f3; border: none; border-radius: 8px; padding: 8px 12px; font-size: 12px; cursor: pointer; min-height: 36px; margin-bottom: 8px; font-family: inherit; }
+  .mx-empty { font-size: 12px; color: #888; font-style: italic; padding: 6px 2px; }
+  .inbox-item.mx-card { flex-wrap: wrap; }
+  .mx-quick { width: 100%; display: flex; gap: 6px; margin-top: 8px; padding-left: 38px; }
+  .mx-quick button { flex: 1; border: none; border-radius: 8px; padding: 7px 2px; font-size: 11px; cursor: pointer; min-height: 32px; color: #2a2a2a; font-family: inherit; }
+  .park-btn { background: #f3f0e8; border: none; border-radius: 8px; padding: 8px 10px; font-size: 11px; color: #6b5b3f; cursor: pointer; min-height: 32px; }
+  .mx-ghost { position: fixed; pointer-events: none; z-index: 1000; opacity: 0.92; box-shadow: 0 8px 20px rgba(0,0,0,0.25); margin: 0; }
+  .drag-src { opacity: 0.35; }
+  .next-step { font-size: 12px; color: #4a3f25; margin-top: 4px; }
+  .next-step b { font-weight: 600; color: #6b5b3f; }
+  .badge { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 6px; margin-left: 4px; background: #f3f0e8; color: #6b5b3f; }
+  .badge.overdue, .badge.soon { background: #f6dcd8; color: #9a3a30; }
+  .mini-prog { display: inline-block; width: 36px; height: 5px; background: #ece8de; border-radius: 3px; vertical-align: middle; margin-left: 6px; overflow: hidden; }
+  .mini-prog i { display: block; height: 100%; background: #5b9b7b; }
+  .q-tag { font-size: 9px; font-weight: 600; margin-top: 3px; padding: 1px 5px; border-radius: 5px; display: inline-block; text-transform: uppercase; letter-spacing: .3px; }
+  .q-do { background: #f6dcd8; } .q-schedule { background: #d9ebe1; } .q-batch { background: #f5e8c8; } .q-drop { background: #e9e6df; }
+  .tray-item.step-chip { background: #fbfaf6; border-style: dashed; }
+  .modal.modal-wide { max-width: 440px; }
+  .modal input[type=checkbox] { width: auto; margin: 0; padding: 0; }
+  .modal .td-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .modal .td-section { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: #6b5b3f; margin: 10px 0 6px; padding-top: 10px; border-top: 1px solid #ece8de; }
+  .modal label.td-check { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #2a2a2a; margin: 2px 0 4px; }
+  .modal .td-hint { font-size: 11px; color: #888; margin-bottom: 8px; line-height: 1.4; }
+  .modal .td-quad { font-size: 12px; padding: 6px 10px; border-radius: 8px; margin: 4px 0; }
+  .modal .td-progress { height: 6px; background: #ece8de; border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+  .modal .td-progress div { height: 100%; background: #5b9b7b; width: 0; transition: width .2s; }
+  .modal .step-row { display: flex; align-items: center; gap: 5px; margin-bottom: 6px; flex-wrap: wrap; }
+  .modal .step-row input.step-text { flex: 1; min-width: 0; width: auto; margin: 0; padding: 8px; font-size: 13px; }
+  .modal .step-row.done input.step-text { text-decoration: line-through; color: #999; }
+  .modal .step-row select { width: 62px; margin: 0; padding: 7px 2px; font-size: 12px; }
+  .modal .step-row button { width: 28px; height: 34px; border: none; background: #f3f0e8; border-radius: 6px; cursor: pointer; color: #6b5b3f; padding: 0; font-size: 13px; }
+  .modal .step-row button:disabled { opacity: .35; cursor: default; }
+  .modal .step-row input[type=checkbox] { width: 20px; height: 20px; }
+  .modal .step-sched { width: 100%; font-size: 10px; color: #3f7b5b; padding-left: 26px; }
+  .modal .td-add { display: flex; gap: 6px; margin-bottom: 6px; }
+  .modal .td-add input { flex: 1; margin: 0; }
+  .modal .td-add button { padding: 8px 14px; border: none; border-radius: 8px; cursor: pointer; }
+  .modal .td-empty { font-size: 12px; color: #999; margin-bottom: 8px; font-style: italic; }
+  .btn-danger { background: #f6dcd8; color: #9a3a30; }
+
+  .reflect-weeknav { display: flex; align-items: center; justify-content: space-between; margin: 0 0 8px; }
+  .reflect-weeknav button { background: #f3f0e8; border: none; width: 40px; height: 40px; border-radius: 20px; font-size: 18px; color: #6b5b3f; cursor: pointer; }
+  .reflect-weeknav button:disabled { opacity: .3; cursor: default; }
+  .rw-label { font-size: 14px; font-weight: 600; color: #4a3f25; text-align: center; }
+  .rw-label small { display: block; font-size: 11px; font-weight: 400; color: #888; }
+  .rw-today { display: none; margin: 0 auto 10px; background: none; border: 1px solid #d8d0bd; border-radius: 14px; padding: 6px 12px; font-size: 12px; color: #6b5b3f; cursor: pointer; font-family: inherit; }
+  .rw-count { font-weight: 400; color: #888; font-size: 11px; margin-left: 8px; }
+  .cl-day { margin-bottom: 12px; }
+  .cl-day-h { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: #6b5b3f; margin-bottom: 4px; }
+  .cl-day-h span { font-weight: 400; color: #aaa; text-transform: none; letter-spacing: 0; margin-left: 4px; }
+  .cl-item { display: flex; gap: 8px; align-items: flex-start; padding: 4px 0; }
+  .cl-dot { width: 8px; height: 8px; border-radius: 4px; margin-top: 5px; flex: 0 0 auto; }
+  .cl-label { font-size: 13px; color: #2a2a2a; }
+  .cl-label.muted { color: #888; }
+  .cl-meta { font-size: 11px; color: #999; }
+  .cl-step { font-size: 12px; color: #4a3f25; padding: 2px 0 2px 16px; }
+  .update-banner { position: fixed; left: 50%; transform: translateX(-50%); bottom: 84px; z-index: 300; background: #4a3f25; color: #faf8f3; border: none; border-radius: 20px; padding: 10px 18px; font-size: 13px; font-family: inherit; box-shadow: 0 6px 18px rgba(0,0,0,0.25); cursor: pointer; }
 </style>
 </head>
 <body>
@@ -349,14 +426,16 @@
       <div class="week-scroll">
         <div class="week-grid" id="weekGrid"></div>
       </div>
-      <div style="padding: 0 12px 80px; font-size: 11px; color: #888; text-align: center;">Tap a day to jump to it. Use ‹ › to change weeks.<br><span style="font-size:10px; color:#c0b89c;">Build v35</span></div>
+      <div style="padding: 0 12px 80px; font-size: 11px; color: #888; text-align: center;">Tap a day to jump to it. Use ‹ › to change weeks.<br><span style="font-size:10px; color:#c0b89c;">Build v36</span></div>
     </div>
 
     <!-- INBOX -->
     <div class="screen" id="screen-inbox">
       <button class="inbox-add-btn" id="inboxAddBtn">+ Add to inbox</button>
+      <div class="view-toggle" id="inboxViewToggle"><button data-view="matrix">Matrix</button><button data-view="list">List</button></div>
       <div class="inbox-filters" id="inboxFilters"></div>
       <div class="inbox-list" id="inboxList"></div>
+      <div class="matrix-view" id="matrixView"></div>
     </div>
 
     <!-- PRESETS -->
@@ -367,11 +446,12 @@
     <!-- REFLECT -->
     <div class="screen" id="screen-reflect">
       <div class="reflect-area">
+        <div class="reflect-weeknav"><button id="rwPrev" aria-label="Previous week">‹</button><div class="rw-label" id="rwLabel"></div><button id="rwNext" aria-label="Next week">›</button></div>
+        <button class="rw-today" id="rwThis">Back to this week</button>
         <div class="reflect-card">
-          <h3>Where your time went this week</h3>
+          <h3 id="reflectTitle">Where your time went this week</h3>
           <div class="track-legend-key">
             <span><span class="key-swatch key-done"></span>Completed</span>
-            <span><span class="key-swatch key-planned"></span>Planned</span>
             <span class="key-target">▏target / cap</span>
           </div>
           <div id="categoryBars"></div>
@@ -402,6 +482,20 @@ const CAT_LABELS = {
 };
 const STATUS_LABELS = { todo: 'To do', pending: 'Pending', parked: 'Parked', complete: 'Complete' };
 const STATUS_ORDER = ['todo', 'pending', 'parked', 'complete'];
+// Urgent/important matrix
+const DUE_SOON_DAYS = 3;   // a task due within this many days counts as urgent automatically
+const Q1_CAP = 5;          // nudge when "Do now" holds more than this
+const QUAD_ORDER = ['do', 'schedule', 'batch', 'drop'];
+const QUADS = {
+  do:       { label: 'Do now',            sub: 'Urgent · Important',     urgent: true,  important: true,
+              hint: 'Urgent and important. Do these first: drag them onto Today.', action: 'Plan today →' },
+  schedule: { label: 'Schedule',          sub: 'Important · Not urgent', urgent: false, important: true,
+              hint: "Important but not urgent. This is where your goals move forward, and it's the box that gets crowded out. Protect time for it.", action: 'Block time for these →' },
+  batch:    { label: 'Batch or minimise', sub: 'Urgent · Not important', urgent: true,  important: false,
+              hint: 'Urgent but not important. Group these into one short block rather than letting them break up your day.', action: 'Plan a batch block →' },
+  drop:     { label: 'Drop or park',      sub: 'Not urgent · Not important', urgent: false, important: false,
+              hint: 'Neither urgent nor important. Park them or delete them, without guilt.', action: '' }
+};
 const CAT_COLORS = {
   housework: '#c0524a', grooming: '#d4b94a', fitness: '#5b9b7b', admin: '#8a5a2a',
   social: '#b86888', career: '#8b6db8', creativity: '#6888b8', relaxation: '#cfc8b8', appt: '#688bb8'
@@ -606,6 +700,24 @@ function runMigrations(s) {
     (s.inbox || []).forEach(t => { if (!t.status) t.status = t.completed ? 'complete' : 'todo'; });
   });
 
+  // v36: presets are dragged from the tray, never auto-placed. Keep the old time as a label.
+  // (resyncPresetEvents() then clears un-ticked auto blocks from today onwards; past days untouched.)
+  apply('presets_draggable_v1', () => {
+    (s.presets || []).forEach(p => { if (p.time) { p.usualTime = p.time; p.time = null; } });
+  });
+  // v36: tasks finished on the calendar used to set task.completed but leave status 'todo'.
+  apply('sync_completed_status_v1', () => {
+    (s.inbox || []).forEach(t => { if (t.completed && (t.status || 'todo') === 'todo') t.status = 'complete'; });
+  });
+  // v36: permanent completion log for Reflect, seeded from task blocks already ticked on the calendar.
+  apply('completion_log_v1', () => {
+    if (!s.completionLog) s.completionLog = [];
+    Object.keys(s.eventsByDate || {}).forEach(k => (s.eventsByDate[k] || []).forEach(ev => {
+      if (!ev.completed || !ev.inboxId) return;
+      s.completionLog.push({ id: 'c_bf_' + ev.id, type: 'task', taskId: ev.inboxId, stepId: null, label: ev.title, taskLabel: ev.title,
+        cat: catCode(ev.cat), date: k, mins: Math.round((ev.duration || 0.5) * 60), quad: null, at: 0 });
+    }));
+  });
   localStorage.setItem(MIGRATION_KEY, JSON.stringify(applied));
 }
 
@@ -625,6 +737,7 @@ function getEvents(d) {
 
 // ============ AUTO-PLACE TIMED PRESETS ============
 function autoPlaceTimedPresets(date) {
+  return; // v36: presets are never auto-placed — they're dragged from the tray
   const key = dateKey(date);
   if (state.autoPlacedDates[key]) return;
   const dow = date.getDay();
@@ -792,7 +905,7 @@ document.querySelectorAll('.tab').forEach(tab => {
       document.getElementById('headerDate').textContent = labels[screen] || '';
       if (screen === 'inbox') renderInbox();
       if (screen === 'presets') renderPresets();
-      if (screen === 'reflect') renderReflect();
+      if (screen === 'reflect') { state.reflectWeek = null; renderReflect(); }
     }
   });
 });
@@ -878,7 +991,7 @@ function renderCalendar() {
       const noteIndicator = ev.note ? ' 📝' : '';
       eventEl.innerHTML = `
         <button class="complete-btn" data-event-id="${ev.id}" aria-label="Mark complete"></button>
-        <div class="cat">${catLabel(ev.cat)}${ev.inboxId ? ' · inbox' : ''}${ev.presetId ? ' · preset' : ''}</div>
+        <div class="cat">${catLabel(ev.cat)}${ev.inboxId ? ' · inbox' : ''}${ev.stepOf ? ' · step' : ''}${ev.presetId ? ' · preset' : ''}</div>
         <div>${ev.title}${noteIndicator}</div>
         <div class="time">${formatHour(ev.hour)} · ${formatDuration(ev.duration)}</div>
       `;
@@ -1033,8 +1146,12 @@ function toggleEventComplete(eventId) {
     const task = state.inbox.find(t => t.id === ev.inboxId);
     if (task) {
       task.completed = ev.completed;
+      if (ev.completed) { task.status = 'complete'; logCompletion(task, null, dateKey(state.currentDay)); }
+      else { if (task.status === 'complete') task.status = 'todo'; unlogCompletion(task, null); }
       showToast(ev.completed ? `"${task.label}" done ✓` : `"${task.label}" back in inbox`);
     }
+  } else if (ev.stepOf) {
+    syncStepFromEvent(ev);
   } else if (ev.presetId) {
     showToast(ev.completed ? 'Done ✓' : 'Marked incomplete');
   } else {
@@ -1079,6 +1196,20 @@ function handleDrop(data, hour) {
         task.scheduledDate = dateKey(state.currentDay);
         showToast(`"${task.label}" scheduled`);
       }
+    }
+  } else if (data.type === 'step') {
+    const task = state.inbox.find(t => t.id === data.id);
+    const step = task && (task.steps || []).find(st => st.id === data.stepId);
+    if (step && !step.eventId) {
+      const newId = 'e_' + Date.now();
+      events.push({
+        id: newId, title: step.text, cat: task.cat, hour: hour,
+        duration: (step.mins || 30) / 60, stepOf: task.id, stepId: step.id,
+        note: 'Step of: ' + task.label, completed: false
+      });
+      step.eventId = newId;
+      step.date = dateKey(state.currentDay);
+      showToast(`Step "${step.text}" scheduled`);
     }
   } else if (data.type === 'event') {
     const ev = events.find(e => e.id === data.id);
@@ -1206,6 +1337,11 @@ function deleteEvent(eventId) {
     const task = state.inbox.find(t => t.id === ev.inboxId);
     if (task) { task.scheduledEventId = null; task.scheduledHour = null; task.scheduledDate = null; }
   }
+  if (ev.stepOf) {
+    const task = state.inbox.find(t => t.id === ev.stepOf);
+    const step = task && (task.steps || []).find(st => st.id === ev.stepId);
+    if (step) { step.eventId = null; step.date = null; }
+  }
   // A preset-backed block: mark it dismissed for this day so resync/auto-place
   // won't silently re-add it. It still reappears in the tray to re-place by hand.
   if (ev.presetId) {
@@ -1259,7 +1395,12 @@ function renderTray() {
       scroll.innerHTML = `<div style="color:#aaa; font-size:12px; padding:8px;">Inbox empty. Tap + to add a task.</div>`;
       return;
     }
-    available.forEach(item => scroll.appendChild(makeInboxTrayItem(item, false)));
+    const rank = t => { const q = quadOf(t); return q ? QUAD_ORDER.indexOf(q) : QUAD_ORDER.length; };
+    available.sort((a, b) => rank(a) - rank(b));
+    available.forEach(item => {
+      scroll.appendChild(makeInboxTrayItem(item, false));
+      (item.steps || []).filter(st => !st.done && !st.eventId).forEach(st => scroll.appendChild(makeStepTrayItem(item, st)));
+    });
     allocated.forEach(item => scroll.appendChild(makeInboxTrayItem(item, true)));
   }
 }
@@ -1270,7 +1411,7 @@ function makePresetTrayItem(item, allocated) {
   el.innerHTML = `
     <button class="tray-item-close" data-action="skip" aria-label="${allocated ? 'Remove from today' : 'Skip today'}">×</button>
     <div class="label">${item.name}</div>
-    <div class="meta">${formatDuration(item.duration)} · ${item.cadence}</div>
+    <div class="meta">${formatDuration(item.duration)} · ${item.cadence}${item.usualTime ? ' · ' + usualTimeLabel(item) : ''}</div>
     ${allocated ? '<div class="allocated-tag">✓ on today</div>' : (item.note ? '<div class="age" style="color:#8b6d3f;">📝 has note</div>' : '')}
   `;
   el.querySelector('[data-action="skip"]').addEventListener('click', e => {
@@ -1317,6 +1458,7 @@ function makeInboxTrayItem(item, allocated) {
     <div class="label">${item.label}</div>
     <div class="meta">${catLabel(item.cat)} · ${formatDuration(item.duration || 0.5)}</div>
     ${allocated ? '<div class="allocated-tag">✓ scheduled</div>' : ''}
+    ${!allocated && quadOf(item) ? '<div class="q-tag q-' + quadOf(item) + '">' + QUADS[quadOf(item)].label + '</div>' : ''}
   `;
   el.querySelector('[data-action="delete"]').addEventListener('click', e => {
     e.stopPropagation();
@@ -1325,6 +1467,7 @@ function makeInboxTrayItem(item, allocated) {
       const events = state.eventsByDate[item.scheduledDate] || [];
       state.eventsByDate[item.scheduledDate] = events.filter(ev => ev.id !== item.scheduledEventId);
     }
+    (item.steps || []).forEach(st => { if (st.eventId) removeEventById(st.date, st.eventId); });
     state.inbox = state.inbox.filter(i => i.id !== item.id);
     saveState();
     renderCalendar();
@@ -1508,6 +1651,11 @@ function executeEndOfDay() {
       }
     }
   });
+  state.inbox.forEach(task => (task.steps || []).forEach(st => {
+    if (!st.eventId) return;
+    const ev = events.find(e => e.id === st.eventId);
+    if (ev && !ev.completed) { st.eventId = null; st.date = null; ev.missed = true; resurfaced++; }
+  }));
   events.forEach(ev => {
     if (ev.presetId && !ev.completed && !ev.missed) {
       const p = state.presets.find(x => x.id === ev.presetId);
@@ -1643,6 +1791,7 @@ function renderWeek() {
 
     // Events overlapping the visible window, positioned by true start/end.
     const items = getEvents(d)
+      .filter(e => !e.presetId && !e.auto)
       .filter(e => (e.hour + (e.duration || 0.5)) > DAY_START && e.hour < DAY_END)
       .map(e => ({
         e,
@@ -1711,7 +1860,7 @@ function makeCell(cls, html) {
 }
 
 // ============ INBOX ============
-function renderInbox() {
+function renderInboxList() {
   const list = document.getElementById('inboxList');
   const filterBar = document.getElementById('inboxFilters');
   const filter = state.inboxFilter || 'all';
@@ -1826,6 +1975,228 @@ function enableInboxDrag(section) {
   section.addEventListener('pointerdown', onPointerDown);
 }
 
+// ============ URGENT/IMPORTANT MATRIX + STEPS ============
+function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function daysUntil(due) {
+  if (!due) return null;
+  const d = new Date(due + 'T00:00:00'); const t = new Date(); t.setHours(0, 0, 0, 0);
+  return Math.round((d - t) / 86400000);
+}
+function dueUrgent(t) { const n = daysUntil(t.due); return n !== null && n <= DUE_SOON_DAYS; }
+function isUrgent(t) { return !!t.urgent || dueUrgent(t); }
+function isSorted(t) { return t.important === true || t.important === false; }
+function quadOf(t) {
+  if (!isSorted(t)) return null;
+  return t.important ? (isUrgent(t) ? 'do' : 'schedule') : (isUrgent(t) ? 'batch' : 'drop');
+}
+function shortDate(k) { return k ? new Date(k + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : ''; }
+function dueBadge(t) {
+  const n = daysUntil(t.due); if (n === null) return '';
+  let txt, cls = '';
+  if (n < 0) { txt = 'Overdue'; cls = 'overdue'; }
+  else if (n === 0) { txt = 'Due today'; cls = 'soon'; }
+  else if (n === 1) { txt = 'Due tomorrow'; cls = 'soon'; }
+  else if (n <= DUE_SOON_DAYS) { txt = 'Due in ' + n + ' days'; cls = 'soon'; }
+  else txt = 'Due ' + shortDate(t.due);
+  return `<span class="badge ${cls}">${txt}</span>`;
+}
+function stepProgress(t) { const st = t.steps || []; return { done: st.filter(x => x.done).length, total: st.length }; }
+function nextStep(t) { return (t.steps || []).find(x => !x.done) || null; }
+function taskMetaHtml(t, showQuad) {
+  const p = stepProgress(t), q = quadOf(t);
+  let h = `${catLabel(t.cat)} · ${formatDuration(t.duration || 0.5)}` + dueBadge(t);
+  if (showQuad && q) h += `<span class="badge q-${q}">${QUADS[q].label}</span>`;
+  if (p.total) h += `<span class="mini-prog"><i style="width:${Math.round(p.done / p.total * 100)}%"></i></span> ${p.done}/${p.total}`;
+  if (t.note) h += ' 📝';
+  return h;
+}
+function nextStepHtml(t) {
+  const st = nextStep(t); if (!st) return '';
+  return `<div class="next-step"><b>Next:</b> ${esc(st.text)}${st.eventId ? ' <span class="badge">📅 ' + shortDate(st.date) + '</span>' : ''}</div>`;
+}
+function activeTasks() { return state.inbox.filter(t => { const s = t.status || 'todo'; return s === 'todo' || s === 'pending'; }); }
+function removeEventById(dk, id) { if (!dk || !id) return; state.eventsByDate[dk] = (state.eventsByDate[dk] || []).filter(e => e.id !== id); }
+function deleteTaskFully(t) {
+  if (t.scheduledEventId) removeEventById(t.scheduledDate, t.scheduledEventId);
+  (t.steps || []).forEach(st => { if (st.eventId) removeEventById(st.date, st.eventId); });
+  state.inbox = state.inbox.filter(i => i.id !== t.id);
+}
+function refreshTaskViews() { saveState(); renderInbox(); renderTray(); renderCalendar(); }
+function goToTodayInbox() {
+  document.querySelector('.tab[data-screen="today"]').click();
+  const tt = document.querySelector('.tray-tab[data-tray="inbox"]'); if (tt) tt.click();
+  showToast('Drag a task or a step from the tray onto your day');
+}
+
+// Ticking a scheduled step on the calendar ticks it on the task.
+function syncStepFromEvent(ev) {
+  const task = state.inbox.find(t => t.id === ev.stepOf);
+  const step = task && (task.steps || []).find(x => x.id === ev.stepId);
+  if (!step) { showToast(ev.completed ? 'Done ✓' : 'Marked incomplete'); return; }
+  step.done = ev.completed;
+  const dk = dateKey(state.currentDay);
+  if (ev.completed) logCompletion(task, step, dk); else unlogCompletion(task, step);
+  const p = stepProgress(task);
+  if (ev.completed && p.done === p.total && task.status !== 'complete') {
+    task.status = 'complete'; logCompletion(task, null, dk);
+    showToast(`All steps done: "${task.label}" complete ✓`);
+  } else if (!ev.completed && task.status === 'complete') {
+    task.status = 'todo'; unlogCompletion(task, null);
+    showToast(`"${task.label}" reopened (${p.done}/${p.total} steps)`);
+  } else {
+    showToast(ev.completed ? `Step done ✓ (${p.done}/${p.total})` : 'Step marked incomplete');
+  }
+}
+
+function moveToQuad(t, q) {
+  const Q = QUADS[q]; if (!Q) return;
+  t.important = Q.important;
+  t.urgent = Q.urgent;
+  saveState();
+  if (!Q.urgent && dueUrgent(t)) {
+    showToast(`Due soon, so it still counts as urgent. Change the due date to move it.`);
+  } else {
+    const doCount = activeTasks().filter(x => quadOf(x) === 'do').length;
+    showToast(q === 'do' && doCount > Q1_CAP ? `Moved. "Do now" has ${doCount} tasks — is each one truly urgent?` : `Moved to ${Q.label}`);
+  }
+  state.matrixOpen = quadOf(t) || state.matrixOpen;
+  saveState(); renderInbox(); renderTray();
+}
+
+// ---- Inbox: Matrix / List switch ----
+function renderInbox() {
+  const view = state.inboxView || 'matrix';
+  document.querySelectorAll('#inboxViewToggle button').forEach(b => b.classList.toggle('active', b.dataset.view === view));
+  const isM = view === 'matrix';
+  document.getElementById('inboxFilters').style.display = isM ? 'none' : '';
+  document.getElementById('inboxList').style.display = isM ? 'none' : '';
+  document.getElementById('matrixView').style.display = isM ? '' : 'none';
+  if (isM) renderMatrix(); else renderInboxList();
+}
+
+function renderMatrix() {
+  const root = document.getElementById('matrixView');
+  const tasks = activeTasks();
+  const unsorted = tasks.filter(t => !isSorted(t));
+  const by = { do: [], schedule: [], batch: [], drop: [] };
+  tasks.filter(isSorted).forEach(t => by[quadOf(t)].push(t));
+  const open = QUADS[state.matrixOpen] ? state.matrixOpen : 'do';
+  let html = '';
+  if (by.do.length > Q1_CAP) {
+    html += `<div class="triage-banner" style="margin:0 0 12px;"><b>${by.do.length} tasks in Do now.</b> More than ${Q1_CAP} usually means some aren't truly urgent, or truly yours. Could any move to Schedule or Batch?</div>`;
+  }
+  if (unsorted.length) {
+    html += `<div class="mx-unsorted"><div class="mx-h">Unsorted <span class="cnt">${unsorted.length}</span></div>
+      <div class="mx-hint">Pick a box for each one, or drag it onto the grid. A quick daily sort is enough.</div><div id="mxUnsorted"></div></div>`;
+  }
+  html += `<div class="mx-cols"><span>Urgent</span><span>Not urgent</span></div><div class="mx-grid">`;
+  QUAD_ORDER.forEach(q => {
+    html += `<button class="mx-tile q-${q}${open === q ? ' open' : ''}" data-quad="${q}">
+      <div class="mx-count">${by[q].length}</div><div class="mx-label">${QUADS[q].label}</div><div class="mx-sub">${QUADS[q].sub}</div></button>`;
+  });
+  html += `</div><div class="mx-panel q-${open}"><div class="mx-panel-h">${QUADS[open].label}</div>
+    <div class="mx-hint">${QUADS[open].hint}</div>
+    ${QUADS[open].action && by[open].length ? `<button class="mx-action" id="mxAction">${QUADS[open].action}</button>` : ''}
+    <div id="mxOpen"></div></div>`;
+  root.innerHTML = html;
+
+  const ul = document.getElementById('mxUnsorted');
+  if (ul) unsorted.forEach(t => ul.appendChild(makeMatrixCard(t, null)));
+  const ol = document.getElementById('mxOpen');
+  if (by[open].length) by[open].forEach(t => ol.appendChild(makeMatrixCard(t, open)));
+  else ol.innerHTML = '<div class="mx-empty">Nothing here.</div>';
+  root.querySelectorAll('.mx-tile').forEach(tile => tile.addEventListener('click', () => {
+    state.matrixOpen = tile.dataset.quad; saveState(); renderMatrix();
+  }));
+  const act = document.getElementById('mxAction');
+  if (act) act.addEventListener('click', goToTodayInbox);
+  enableMatrixDrag(root);
+}
+
+function makeMatrixCard(t, q) {
+  const div = document.createElement('div');
+  div.className = 'inbox-item mx-card cat-' + catCode(t.cat);
+  div.dataset.id = t.id;
+  div.innerHTML = `
+    <div class="drag-handle" data-handle aria-label="Drag onto a box">⠿</div>
+    <div class="body" data-open style="flex:1; min-width:0; cursor:pointer;">
+      <div class="label">${esc(t.label)}</div>
+      <div class="meta">${taskMetaHtml(t, false)}</div>
+      ${nextStepHtml(t)}
+    </div>
+    ${q === 'drop' ? '<button class="park-btn" data-park>Park</button>' : ''}
+    ${q === null ? `<div class="mx-quick">${QUAD_ORDER.map(k => `<button class="q-${k}" data-q="${k}">${k === 'batch' ? 'Batch' : k === 'drop' ? 'Drop' : QUADS[k].label}</button>`).join('')}</div>` : ''}
+  `;
+  div.querySelector('[data-open]').addEventListener('click', () => openTaskDetail(t.id));
+  div.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); moveToQuad(t, b.dataset.q); }));
+  const park = div.querySelector('[data-park]');
+  if (park) park.addEventListener('click', e => {
+    e.stopPropagation(); t.status = 'parked'; saveState(); renderInbox(); renderTray();
+    showToast('Parked. Find it under List › Parked.');
+  });
+  return div;
+}
+
+// Drag a card (by its handle) onto one of the four tiles.
+function enableMatrixDrag(root) {
+  root.querySelectorAll('.mx-card [data-handle]').forEach(h => {
+    h.addEventListener('pointerdown', e => {
+      const card = h.closest('.mx-card'); const id = card.dataset.id;
+      e.preventDefault();
+      const pid = e.pointerId, sx = e.clientX, sy = e.clientY;
+      const scroller = document.querySelector('.content');
+      let ghost = null, over = null, started = false, lastY = sy, scrollTimer = null;
+      function start() {
+        started = true;
+        const r = card.getBoundingClientRect();
+        ghost = card.cloneNode(true); ghost.classList.add('mx-ghost'); ghost.style.width = r.width + 'px';
+        document.body.appendChild(ghost); card.classList.add('drag-src');
+        place(sx, sy);
+        scrollTimer = setInterval(() => {
+          if (!scroller) return;
+          const sr = scroller.getBoundingClientRect();
+          if (lastY < sr.top + 50) scroller.scrollTop -= 12;
+          else if (lastY > sr.bottom - 50) scroller.scrollTop += 12;
+        }, 30);
+      }
+      function place(x, y) {
+        lastY = y;
+        ghost.style.left = (x - 30) + 'px'; ghost.style.top = (y - 20) + 'px';
+        const el = document.elementFromPoint(x, y);
+        const tile = el && el.closest('.mx-tile');
+        if (over && over !== tile) over.classList.remove('drop-over');
+        over = tile || null;
+        if (over) over.classList.add('drop-over');
+      }
+      const timer = e.pointerType === 'mouse' ? (start(), null) : setTimeout(start, 120);
+      function onMove(ev) {
+        if (ev.pointerId !== pid) return;
+        if (!started) { if (Math.hypot(ev.clientX - sx, ev.clientY - sy) > 8) cleanup(); return; }
+        ev.preventDefault(); place(ev.clientX, ev.clientY);
+      }
+      function onUp(ev) {
+        if (ev.pointerId !== pid) return;
+        const target = over, wasStarted = started;
+        cleanup();
+        if (wasStarted && target) { const t = state.inbox.find(x => x.id === id); if (t) moveToQuad(t, target.dataset.quad); }
+      }
+      function cleanup() {
+        clearTimeout(timer); clearInterval(scrollTimer);
+        if (ghost) ghost.remove(); ghost = null;
+        if (over) over.classList.remove('drop-over'); over = null;
+        card.classList.remove('drag-src'); started = false;
+        window.removeEventListener('pointermove', onMove);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+      }
+      window.addEventListener('pointermove', onMove, { passive: false });
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+    });
+  });
+}
+
+// ---- List view card ----
 function makeInboxItem(item) {
   const st = item.status || 'todo';
   const div = document.createElement('div');
@@ -1833,72 +2204,252 @@ function makeInboxItem(item) {
   div.dataset.id = item.id;
   div.innerHTML = `
     <div class="drag-handle" data-handle aria-label="Drag to reorder">⠿</div>
-    <div style="flex:1;">
-      <div class="label">${item.label}${item.note ? ' 📝' : ''}</div>
-      <div class="meta">${catLabel(item.cat)} · ${formatDuration(item.duration || 0.5)} allocated</div>
+    <div class="body" data-open style="flex:1; min-width:0; cursor:pointer;">
+      <div class="label">${esc(item.label)}</div>
+      <div class="meta">${taskMetaHtml(item, true)}</div>
+      ${st === 'complete' ? '' : nextStepHtml(item)}
     </div>
     <select class="status-select" data-status aria-label="Status">
       ${STATUS_ORDER.map(s => `<option value="${s}" ${s === st ? 'selected' : ''}>${STATUS_LABELS[s]}</option>`).join('')}
     </select>
-    <div class="actions">
-      <button data-action="edit">Edit</button>
-      <button data-action="delete">Delete</button>
-    </div>
   `;
   div.querySelector('[data-status]').addEventListener('change', e => {
     e.stopPropagation();
+    const was = item.status || 'todo';
     item.status = e.target.value;
+    if (item.status === 'complete' && was !== 'complete') logCompletion(item, null);
+    else if (was === 'complete' && item.status !== 'complete') unlogCompletion(item, null);
     saveState(); renderInbox(); renderTray();
     showToast('Marked ' + STATUS_LABELS[item.status]);
   });
-  div.querySelector('[data-action="edit"]').addEventListener('click', e => { e.stopPropagation(); openInboxEditModal(item.id); });
-  div.querySelector('[data-action="delete"]').addEventListener('click', e => {
-    e.stopPropagation();
-    if (item.scheduledEventId && item.scheduledDate) {
-      const events = state.eventsByDate[item.scheduledDate] || [];
-      state.eventsByDate[item.scheduledDate] = events.filter(ev => ev.id !== item.scheduledEventId);
-    }
-    state.inbox = state.inbox.filter(i => i.id !== item.id);
-    saveState(); renderInbox(); renderTray(); renderCalendar();
-    showToast('Deleted');
-  });
+  div.querySelector('[data-open]').addEventListener('click', () => openTaskDetail(item.id));
   return div;
 }
 
-function openInboxEditModal(taskId) {
-  const task = state.inbox.find(t => t.id === taskId);
-  if (!task) return;
+// ---- Tray chip for a single step ----
+function makeStepTrayItem(task, step) {
+  const el = document.createElement('div');
+  el.className = 'tray-item step-chip cat-' + catCode(task.cat);
+  el.innerHTML = `<div class="label">↳ ${esc(step.text)}</div><div class="meta">${esc(task.label)} · ${formatDuration((step.mins || 30) / 60)}</div>`;
+  makeTouchDraggable(el, { type: 'step', id: task.id, stepId: step.id }, true);
+  return el;
+}
+
+// ---- Task detail: priority, steps, notes ----
+let _draft = null;
+function openInboxEditModal(taskId) { openTaskDetail(taskId); }
+function openTaskDetail(taskId) {
+  const t = state.inbox.find(x => x.id === taskId);
+  if (!t) return;
+  _draft = { id: t.id, steps: JSON.parse(JSON.stringify(t.steps || [])), removed: [] };
   const modal = document.getElementById('modalContent');
+  modal.classList.add('modal-wide');
+  const impVal = t.important === true ? 'yes' : t.important === false ? 'no' : '';
   modal.innerHTML = `
-    <h3>Edit task</h3>
-    <label>Task</label>
-    <input type="text" id="ibLabel" value="${task.label.replace(/"/g,'&quot;')}">
-    <label>Category</label>
-    <select id="ibCat">
-      ${Object.entries(CAT_LABELS).map(([k,v]) => `<option value="${k}" ${task.cat===k?'selected':''}>${v}</option>`).join('')}
-    </select>
-    <label>Duration (minutes)</label>
-    <input type="number" id="ibDur" value="${Math.round((task.duration || 0.5) * 60)}" min="5" step="5">
-    <label>Notes</label>
-    <textarea id="ibNote" placeholder="Notes for this task…">${task.note || ''}</textarea>
-    <div class="modal-actions">
-      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
-      <button class="btn-primary" onclick="saveInboxEdit('${task.id}')">Save</button>
+    <h3>Task</h3>
+    <input type="text" id="tdLabel" value="${esc(t.label)}">
+    <div class="td-row">
+      <div><label>Category</label><select id="tdCat">${Object.entries(CAT_LABELS).map(([k, v]) => `<option value="${k}" ${catCode(t.cat) === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+      <div><label>Duration (minutes)</label><input type="number" id="tdDur" value="${Math.round((t.duration || 0.5) * 60)}" min="5" step="5"></div>
     </div>
-  `;
+    <div class="td-section">Priority</div>
+    <div class="td-row">
+      <div><label>Due date (optional)</label><input type="date" id="tdDue" value="${t.due || ''}"></div>
+      <div><label>Important?</label><select id="tdImp">
+        <option value="" ${impVal === '' ? 'selected' : ''}>Not decided</option>
+        <option value="yes" ${impVal === 'yes' ? 'selected' : ''}>Important</option>
+        <option value="no" ${impVal === 'no' ? 'selected' : ''}>Not important</option></select></div>
+    </div>
+    <label class="td-check"><input type="checkbox" id="tdUrg" ${t.urgent ? 'checked' : ''}> Urgent</label>
+    <div class="td-hint" id="tdUrgHint"></div>
+    <div class="td-quad" id="tdQuad"></div>
+    <div class="td-section">Steps <span id="tdProg" style="font-weight:400; text-transform:none; letter-spacing:0; color:#888;"></span></div>
+    <div class="td-progress"><div id="tdBar"></div></div>
+    <div id="tdSteps"></div>
+    <div class="td-add"><input type="text" id="tdNewStep" placeholder="Add a step…"><button class="btn-secondary" id="tdAddStep">Add</button></div>
+    <div class="td-hint">Make each step small enough to start in a couple of minutes. Unticked steps show in the Today tray, so you can schedule one at a time.</div>
+    <label>Notes</label>
+    <textarea id="tdNote" placeholder="Anything that helps: links, decisions, where you got to…">${esc(t.note || '')}</textarea>
+    <div class="modal-actions">
+      <button class="btn-danger" id="tdDelete">Delete</button><span style="flex:1"></span>
+      <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn-primary" id="tdSave">Save</button>
+    </div>`;
+  ['tdDue', 'tdImp', 'tdUrg'].forEach(id => document.getElementById(id).addEventListener('change', updateTdPreview));
+  document.getElementById('tdAddStep').addEventListener('click', addDraftStep);
+  document.getElementById('tdNewStep').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addDraftStep(); } });
+  document.getElementById('tdSave').addEventListener('click', saveTaskDetail);
+  const del = document.getElementById('tdDelete');
+  del.addEventListener('click', () => {
+    if (del.dataset.armed) { deleteTaskFully(t); closeModal(); refreshTaskViews(); showToast('Deleted'); }
+    else { del.dataset.armed = '1'; del.textContent = 'Tap again to delete'; }
+  });
+  renderDraftSteps(); updateTdPreview();
   document.getElementById('modalBg').classList.add('show');
 }
 
-function saveInboxEdit(taskId) {
-  const task = state.inbox.find(t => t.id === taskId);
-  if (!task) return;
-  task.label = document.getElementById('ibLabel').value.trim() || task.label;
-  task.cat = document.getElementById('ibCat').value;
-  task.duration = parseInt(document.getElementById('ibDur').value) / 60;
-  task.note = document.getElementById('ibNote').value.trim();
-  saveState(); closeModal(); renderInbox(); renderTray();
-  showToast('Saved');
+function updateTdPreview() {
+  const due = document.getElementById('tdDue').value;
+  const imp = document.getElementById('tdImp').value;
+  const manual = document.getElementById('tdUrg').checked;
+  const auto = dueUrgent({ due });
+  document.getElementById('tdUrgHint').textContent = auto
+    ? `Due within ${DUE_SOON_DAYS} days, so it counts as urgent automatically.`
+    : `Tick if it can't wait. Tasks due within ${DUE_SOON_DAYS} days become urgent automatically.`;
+  const q = imp === '' ? null : quadOf({ important: imp === 'yes', urgent: manual, due });
+  const box = document.getElementById('tdQuad');
+  box.className = 'td-quad' + (q ? ' q-' + q : '');
+  box.innerHTML = q ? `Box: <b>${QUADS[q].label}</b>` : 'Box: <b>Unsorted</b> (decide whether it\'s important)';
 }
+
+function renderDraftSteps() {
+  const box = document.getElementById('tdSteps');
+  box.innerHTML = '';
+  if (!_draft.steps.length) box.innerHTML = '<div class="td-empty">No steps yet. Break this into small, concrete actions.</div>';
+  _draft.steps.forEach((st, i) => {
+    const row = document.createElement('div');
+    row.className = 'step-row' + (st.done ? ' done' : '');
+    row.innerHTML = `
+      <input type="checkbox" data-k="done" ${st.done ? 'checked' : ''} aria-label="Done">
+      <input type="text" class="step-text" data-k="text" value="${esc(st.text)}">
+      <select data-k="mins" aria-label="Minutes">${[10, 15, 30, 45, 60, 90, 120].map(m => `<option value="${m}" ${(st.mins || 30) === m ? 'selected' : ''}>${m}m</option>`).join('')}</select>
+      <button data-k="up" ${i === 0 ? 'disabled' : ''} aria-label="Move up">↑</button>
+      <button data-k="down" ${i === _draft.steps.length - 1 ? 'disabled' : ''} aria-label="Move down">↓</button>
+      <button data-k="del" aria-label="Remove step">×</button>
+      ${st.eventId ? `<div class="step-sched">📅 Scheduled ${shortDate(st.date)}</div>` : ''}`;
+    row.querySelector('[data-k="done"]').addEventListener('change', e => { st.done = e.target.checked; row.classList.toggle('done', st.done); updateDraftProgress(); });
+    row.querySelector('[data-k="text"]').addEventListener('input', e => { st.text = e.target.value; });
+    row.querySelector('[data-k="mins"]').addEventListener('change', e => { st.mins = parseInt(e.target.value); });
+    row.querySelector('[data-k="up"]').addEventListener('click', () => { [_draft.steps[i - 1], _draft.steps[i]] = [_draft.steps[i], _draft.steps[i - 1]]; renderDraftSteps(); });
+    row.querySelector('[data-k="down"]').addEventListener('click', () => { [_draft.steps[i + 1], _draft.steps[i]] = [_draft.steps[i], _draft.steps[i + 1]]; renderDraftSteps(); });
+    row.querySelector('[data-k="del"]').addEventListener('click', () => { if (st.eventId) _draft.removed.push(st); _draft.steps.splice(i, 1); renderDraftSteps(); });
+    box.appendChild(row);
+  });
+  updateDraftProgress();
+}
+function updateDraftProgress() {
+  const total = _draft.steps.length, done = _draft.steps.filter(x => x.done).length;
+  document.getElementById('tdProg').textContent = total ? `${done} of ${total} done` : '';
+  document.getElementById('tdBar').style.width = total ? Math.round(done / total * 100) + '%' : '0';
+}
+function addDraftStep() {
+  const inp = document.getElementById('tdNewStep');
+  const text = inp.value.trim(); if (!text) return;
+  _draft.steps.push({ id: 's_' + Date.now() + '_' + Math.floor(Math.random() * 1000), text, done: false, mins: 30 });
+  inp.value = ''; renderDraftSteps();
+  document.getElementById('tdNewStep').focus();
+}
+
+function saveTaskDetail() {
+  const t = state.inbox.find(x => x.id === _draft.id);
+  if (!t) { closeModal(); return; }
+  t.label = document.getElementById('tdLabel').value.trim() || t.label;
+  t.cat = document.getElementById('tdCat').value;
+  const dur = parseInt(document.getElementById('tdDur').value);
+  if (dur > 0) t.duration = dur / 60;
+  t.due = document.getElementById('tdDue').value || '';
+  const imp = document.getElementById('tdImp').value;
+  t.important = imp === '' ? null : imp === 'yes';
+  t.urgent = document.getElementById('tdUrg').checked;
+  t.note = document.getElementById('tdNote').value.trim();
+  // Blank steps are dropped; removed steps lose their calendar blocks.
+  _draft.steps.forEach(st => { st.text = st.text.trim(); if (!st.text && st.eventId) _draft.removed.push(st); });
+  _draft.removed.forEach(st => removeEventById(st.date, st.eventId));
+  const steps = _draft.steps.filter(st => st.text);
+  steps.forEach(st => {
+    if (!st.eventId) return;
+    const ev = (state.eventsByDate[st.date] || []).find(e => e.id === st.eventId);
+    if (ev) { ev.completed = st.done; ev.title = st.text; ev.duration = (st.mins || 30) / 60; }
+    else { st.eventId = null; st.date = null; }
+  });
+  const oldDone = {}; (t.steps || []).forEach(x => { oldDone[x.id] = !!x.done; });
+  steps.forEach(x => {
+    if (x.done && !oldDone[x.id]) logCompletion(t, x, x.eventId ? x.date : null);
+    else if (!x.done && oldDone[x.id]) unlogCompletion(t, x);
+  });
+  t.steps = steps;
+  const p = stepProgress(t);
+  let msg = 'Saved';
+  if (p.total && p.done === p.total && t.status !== 'complete') { t.status = 'complete'; logCompletion(t, null); msg = 'All steps done: task complete ✓'; }
+  closeModal(); refreshTaskViews(); showToast(msg);
+}
+
+// ---- Completion log: a permanent record of finished tasks and steps ----
+// Entries are snapshots (label, category, date), so they survive the task being
+// edited or deleted later, and past weeks can always be reviewed in Reflect.
+function logKeyOf(type, id) { return type + ':' + id; }
+function logCompletion(task, step, dk) {
+  if (!state.completionLog) state.completionLog = [];
+  unlogCompletion(task, step);
+  state.completionLog.push({
+    id: 'c_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+    type: step ? 'step' : 'task', taskId: task.id, stepId: step ? step.id : null,
+    label: step ? step.text : task.label, taskLabel: task.label, cat: catCode(task.cat),
+    date: dk || dateKey(new Date()),
+    mins: Math.round(step ? (step.mins || 30) : (task.duration || 0.5) * 60),
+    quad: quadOf(task), at: Date.now()
+  });
+}
+function unlogCompletion(task, step) {
+  if (!state.completionLog) return;
+  const k = step ? logKeyOf('step', step.id) : logKeyOf('task', task.id);
+  state.completionLog = state.completionLog.filter(e => logKeyOf(e.type, e.type === 'step' ? e.stepId : e.taskId) !== k);
+}
+// One-off: rebuild history from ticked calendar blocks that came from tasks/steps.
+// ---- Reflect week navigation ----
+function reflectMonday() {
+  const cur = state.reflectWeek ? new Date(state.reflectWeek + 'T00:00:00') : new Date();
+  const di = (cur.getDay() + 6) % 7;
+  return new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() - di);
+}
+function shiftReflectWeek(n) {
+  const m = reflectMonday();
+  state.reflectWeek = dateKey(new Date(m.getFullYear(), m.getMonth(), m.getDate() + 7 * n));
+  renderReflect();
+}
+function usualTimeLabel(p) {
+  if (!p.usualTime) return '';
+  const [h, m] = p.usualTime.split(':').map(Number);
+  return 'usually ' + formatHour(h + m / 60);
+}
+// Completed tasks for the week, grouped by day; steps sit under their task.
+function completedListHtml(days) {
+  const keys = days.map(dateKey);
+  const inWeek = new Set(keys);
+  const log = (state.completionLog || []).filter(e => inWeek.has(e.date));
+  let tasks = 0, steps = 0, html = '';
+  keys.forEach((k, i) => {
+    const entries = log.filter(e => e.date === k).sort((a, b) => (a.at || 0) - (b.at || 0));
+    if (!entries.length) return;
+    const groups = [], byTask = {};
+    entries.forEach(e => {
+      let g = byTask[e.taskId];
+      if (!g) { g = byTask[e.taskId] = { task: null, steps: [], label: e.taskLabel || e.label, cat: e.cat }; groups.push(g); }
+      if (e.type === 'task') { g.task = e; g.label = e.label; tasks++; } else { g.steps.push(e); steps++; }
+    });
+    html += `<div class="cl-day"><div class="cl-day-h">${DAY_NAMES_FULL[days[i].getDay()]}<span>${shortDate(k)}</span></div>`;
+    groups.forEach(g => {
+      const dot = `<span class="cl-dot" style="background:${catColor(g.cat)}"></span>`;
+      if (g.task) {
+        html += `<div class="cl-item">${dot}<div><div class="cl-label">✓ ${esc(g.label)}</div><div class="cl-meta">${catLabel(g.cat)} · ${formatDuration(g.task.mins / 60)}${g.task.quad ? ' · ' + QUADS[g.task.quad].label : ''}</div></div></div>`;
+      } else {
+        html += `<div class="cl-item">${dot}<div><div class="cl-label muted">${esc(g.label || 'Task')}</div><div class="cl-meta">${catLabel(g.cat)} · progress on steps</div></div></div>`;
+      }
+      g.steps.forEach(st => { html += `<div class="cl-step">↳ ✓ ${esc(st.label)} <span class="cl-meta">${formatDuration(st.mins / 60)}</span></div>`; });
+    });
+    html += '</div>';
+  });
+  if (!html) html = '<div class="mx-empty">No tasks or steps completed this week.</div>';
+  return { html, tasks, steps, count: tasks + steps };
+}
+
+// ---- Wiring: inbox view switch + Reflect week arrows ----
+document.querySelectorAll('#inboxViewToggle button').forEach(b => b.addEventListener('click', () => {
+  state.inboxView = b.dataset.view; saveState(); renderInbox();
+}));
+document.getElementById('rwPrev').addEventListener('click', () => shiftReflectWeek(-1));
+document.getElementById('rwNext').addEventListener('click', () => shiftReflectWeek(1));
+document.getElementById('rwThis').addEventListener('click', () => { state.reflectWeek = null; renderReflect(); });
 
 // ============ PRESETS ============
 function renderPresets() {
@@ -1934,7 +2485,7 @@ function makePresetItem(p) {
     </div>
     <div class="preset-meta">${catLabel(p.cat)} · ${formatDuration(p.duration)}</div>
     <div class="preset-cadence">↻ ${p.cadence}</div>
-    ${p.time ? `<div class="preset-time">⏰ ${formatHour(parseInt(p.time.split(':')[0]) + parseInt(p.time.split(':')[1])/60)} (auto-placed)</div>` : '<div class="preset-time" style="color:#888;">📥 draggable from tray</div>'}
+    <div class="preset-time" style="color:#888;">📥 draggable from tray${p.usualTime ? ' · ' + usualTimeLabel(p) : ''}</div>
     ${p.note ? `<div class="preset-note">📝 ${p.note}</div>` : ''}
     ${p.skipStreak >= 3 ? `<div class="preset-skip-warning">Skipped ${p.skipStreak} days. Pause it, change cadence, or keep going?</div>` : ''}
     <span class="preset-edit-link">Edit</span>
@@ -1968,8 +2519,8 @@ function openPresetModal(presetId) {
     <input type="text" id="prCadence" value="${p ? p.cadence.replace(/"/g,'&quot;') : 'daily'}">
     <label>Days of week</label>
     <div style="margin-bottom:10px;">${dayChecks}</div>
-    <label>Time (leave blank for draggable)</label>
-    <input type="time" id="prTime" value="${p && p.time ? p.time : ''}">
+    <label>Usual time (optional: a label only, never auto-placed)</label>
+    <input type="time" id="prTime" value="${p ? (p.usualTime || p.time || '') : ''}">
     <label>Notes</label>
     <textarea id="prNote">${p ? (p.note || '') : ''}</textarea>
     <div class="modal-actions">
@@ -1991,7 +2542,8 @@ function savePreset(presetId) {
     duration: parseInt(document.getElementById('prDur').value) / 60,
     cadence: document.getElementById('prCadence').value.trim() || 'daily',
     days: days.length ? days : null,
-    time: document.getElementById('prTime').value || null,
+    time: null,
+    usualTime: document.getElementById('prTime').value || null,
     note: document.getElementById('prNote').value.trim()
   };
   if (presetId) {
@@ -2029,12 +2581,18 @@ function refreshAfterPresetChange() {
 
 // ============ REFLECT ============
 function renderReflect() {
-  // Aggregate this week's events
-  const cur = new Date(state.currentDay);
-  const dayIdx = (cur.getDay() + 6) % 7;
-  const monday = new Date(cur.getTime() - dayIdx * 86400000);
+  // Week shown is chosen with the Reflect week arrows (defaults to this week).
+  const monday = reflectMonday();
   const days = [];
-  for (let i = 0; i < 7; i++) days.push(new Date(monday.getTime() + i * 86400000));
+  for (let i = 0; i < 7; i++) days.push(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i));
+  const todayK = dateKey(new Date());
+  const isPast = dateKey(days[6]) < todayK;
+  const isCurrent = !isPast && dateKey(days[0]) <= todayK;
+  const sun = days[6];
+  document.getElementById('rwLabel').innerHTML = `${monday.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })} – ${sun.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}<small>${isCurrent ? 'This week' : isPast ? 'Past week' : 'Upcoming week'}</small>`;
+  document.getElementById('rwNext').disabled = isCurrent;
+  document.getElementById('rwThis').style.display = isCurrent ? 'none' : 'block';
+  document.getElementById('reflectTitle').textContent = isCurrent ? 'Where your time went this week' : 'Where your time went that week';
   // Per-category hours: completed (events marked done) and planned (all scheduled
   // events this week, done + upcoming = where you'll land if you follow the plan).
   const completedH = {};
@@ -2075,6 +2633,22 @@ function renderReflect() {
   // completed mode: hours done + a completed bar.
   // planned mode:   planned as a % of the target/cap + a planned bar, plus the
   //                 status line (where you'll land if you follow the plan).
+  // Status line under each Completed bar. Current/upcoming week: judged on what's
+  // PLANNED (where you'll land). Past week: judged on what was actually DONE.
+  function goalStatusHtml(g, done, plan) {
+    const v = isPast ? done : plan;
+    let cls, txt;
+    if (g.type === 'target') {
+      if (v >= g.hours) { cls = 'good'; txt = isPast ? `Hit the ${g.hours}h target ✓` : `On track to hit ${g.hours}h ✓ (${formatDuration(plan)} planned)`; }
+      else { cls = v >= g.hours * 0.8 ? 'warn' : 'neutral'; txt = isPast ? `${formatDuration(g.hours - v)} short of the ${g.hours}h target` : `${formatDuration(plan)} planned · ${formatDuration(g.hours - v)} more needed for ${g.hours}h`; }
+    } else {
+      if (v > g.hours) { cls = 'over'; txt = `${formatDuration(v - g.hours)} over the ${g.hours}h cap${isPast ? '' : ' (planned)'}`; }
+      else if (v >= g.hours * 0.8) { cls = 'warn'; txt = isPast ? `Near the ${g.hours}h cap` : `Near the ${g.hours}h cap (${formatDuration(plan)} planned)`; }
+      else { cls = 'good'; txt = isPast ? `Stayed under the ${g.hours}h cap ✓` : `Under the ${g.hours}h cap ✓ (${formatDuration(plan)} planned)`; }
+    }
+    return `<div class="track-status ${cls}">${txt}</div>`;
+  }
+
   function trackRow(g, mode) {
     const done = completedH[g.cat] || 0;
     const plan = plannedH[g.cat] || 0;
@@ -2096,6 +2670,7 @@ function renderReflect() {
           <div class="track-fill" style="width:${donePct}%; background:${color};"></div>
           <div class="track-marker" style="left:${goalPct}%;"></div>
         </div>
+        ${goalStatusHtml(g, done, plan)}
       </div>`;
     }
 
@@ -2168,16 +2743,19 @@ function renderReflect() {
   }
 
   const bars = document.getElementById('categoryBars');
-  if (totalPlanned === 0) {
-    bars.innerHTML = '<div style="font-size:12px; color:#888;">Schedule tasks this week to see how you\'re tracking against your goals.</div>';
+  const cl = completedListHtml(days);
+  const clSummary = `${cl.tasks} task${cl.tasks === 1 ? '' : 's'} · ${cl.steps} step${cl.steps === 1 ? '' : 's'}`;
+  if (totalPlanned === 0 && cl.count === 0) {
+    bars.innerHTML = `<div style="font-size:12px; color:#888;">${isPast ? 'Nothing was scheduled or completed that week.' : 'Schedule tasks this week to see how you\'re tracking against your goals.'}</div>`;
   } else {
     bars.innerHTML =
       `<div class="track-section-title">Completed</div>${sectionBody('completed')}` +
-      `<div class="track-section-title">Planned</div>${sectionBody('planned')}`;
+      `<div class="track-section-title">Completed tasks<span class="rw-count">${clSummary}</span></div>${cl.html}`;
   }
 
-  document.getElementById('totalScheduled').textContent =
-    `${formatDuration(totalCompleted)} completed so far · ${formatDuration(totalPlanned)} planned this week`;
+  document.getElementById('totalScheduled').textContent = isPast
+    ? `${formatDuration(totalCompleted)} completed · ${formatDuration(totalPlanned)} was planned that week`
+    : `${formatDuration(totalCompleted)} completed so far · ${formatDuration(totalPlanned)} planned this week`;
 }
 
 // ============ QUICK ADD ============
@@ -2191,6 +2769,8 @@ document.getElementById('inboxAddBtn').addEventListener('click', () => {
     <select id="qaCat">${Object.entries(CAT_LABELS).map(([k,v]) => `<option value="${k}">${v}</option>`).join('')}</select>
     <label>Duration (minutes)</label>
     <input type="number" id="qaDur" value="30" min="5" step="5">
+    <div class="td-row"><div><label>Due date (optional)</label><input type="date" id="qaDue"></div>
+    <div><label>Important?</label><select id="qaImp"><option value="">Decide later</option><option value="yes">Important</option><option value="no">Not important</option></select></div></div>
     <label>Notes (optional)</label>
     <textarea id="qaNote"></textarea>
     <div style="font-size:11px; color:#888; margin-bottom:8px;">Adds to inbox. Drag to Today to schedule.</div>
@@ -2208,14 +2788,17 @@ function addInbox() {
   const dur = parseInt(document.getElementById('qaDur').value) / 60;
   const note = document.getElementById('qaNote').value.trim();
   if (text) {
-    state.inbox.unshift({ id: 'i_' + Date.now(), label: text, cat, status: 'todo', duration: dur, note });
+    const due = document.getElementById('qaDue').value || '';
+    const imp = document.getElementById('qaImp').value;
+    state.inbox.unshift({ id: 'i_' + Date.now(), label: text, cat, status: 'todo', duration: dur, note,
+      due, important: imp === '' ? null : imp === 'yes', urgent: false, steps: [] });
     saveState(); renderInbox(); renderTray();
     showToast('Added to inbox');
   }
   closeModal();
 }
 
-function closeModal() { document.getElementById('modalBg').classList.remove('show'); }
+function closeModal() { document.getElementById('modalBg').classList.remove('show'); document.getElementById('modalContent').classList.remove('modal-wide'); }
 document.getElementById('modalBg').addEventListener('click', e => { if (e.target.id === 'modalBg') closeModal(); });
 
 function showToast(msg) {
@@ -2257,8 +2840,25 @@ updateScheduledTime();
 
 // Register service worker for offline support
 if ('serviceWorker' in navigator) {
+  // When a new version takes over, offer a one-tap reload (never auto-reload mid-edit).
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || document.getElementById('updateBanner')) return;
+    const b = document.createElement('button');
+    b.id = 'updateBanner'; b.className = 'update-banner';
+    b.textContent = 'New version ready · tap to update';
+    b.addEventListener('click', () => { try { saveState(); } catch (e) {} location.reload(); });
+    document.body.appendChild(b);
+  });
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js')
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+      .then(reg => {
+        // An installed app resumed from the background doesn't reload, so check for a new version
+        // every time it comes back into view.
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') reg.update().catch(() => {});
+        });
+      })
       .catch(err => { console.log('SW registration failed:', err); });
   });
 }

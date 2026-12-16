@@ -1,7 +1,7 @@
 // Personal Planner — Service Worker
 // Caches the app so it works offline once installed.
 
-const CACHE_NAME = 'planner-v35';
+const CACHE_NAME = 'planner-v36';
 const ASSETS = [
   './',
   './index.html',
@@ -25,15 +25,22 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  // Network-first, fall back to cache (so updates show up when online)
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  // The app page itself always comes from the network with the browser's HTTP cache
+  // bypassed (GitHub Pages lets browsers keep a copy for ~10 min, which hid updates).
+  const isPage = req.mode === 'navigate' || /\/(index\.html)?(\?.*)?$/.test(new URL(req.url).pathname + new URL(req.url).search);
+  const network = isPage ? fetch(req.url, { cache: 'no-store', credentials: 'same-origin' }) : fetch(req);
+  // Network-first, fall back to cache when offline.
   event.respondWith(
-    fetch(event.request)
+    network
       .then(response => {
-        // Cache the fresh response
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)).catch(() => {});
+        if (response && response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(req, copy)).catch(() => {});
+        }
         return response;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() => caches.match(req, { ignoreSearch: isPage }).then(r => r || (isPage ? caches.match('./index.html') : r)))
   );
 });
